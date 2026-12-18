@@ -1,0 +1,29 @@
+{
+  "mAP50": 81.1,
+  "mAP50_95": 47.1,
+  "mAP75": 46.8,
+  "AP_small": 42.3,
+  "AP_medium": 42.7,
+  "AP_large": 49.7,
+  "AP50_erosion": 70.1,
+  "AP50_coating": 90.9,
+  "AP50_crack": 82.3,
+  "AP_erosion": 37.1,
+  "AP_coating": 49.5,
+  "AP_crack": 54.7,
+  "fp": {
+    "conf": 0.25,
+    "TP": 278,
+    "FP": 51,
+    "FP_background": 29,
+    "FP_per_img": 0.307,
+    "FP_bg_per_img": 0.175,
+    "precision": 0.845,
+    "recall": 0.7875
+  },
+  "best_epoch": 167,
+  "best_ul_map": 47.91,
+  "last50_mean": 46.5,
+  "last50_std": 0.54,
+  "train_min": 37.7
+}

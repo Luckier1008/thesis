@@ -1,0 +1,5 @@
+# Round 3 (2026-12-15 dataset: train/val only, val = old val+test, reviewed). Same as rtdetrv2_r18vd_blade.yml.
+__include__: [
+  './rtdetrv2_r18vd_blade.yml',
+]
+output_dir: ./output/blade_r3/rtdetrv2_r18vd

@@ -1,0 +1,8 @@
+{"key": "yolov8s", "params_all_M": 11.14, "params_infer_M": 11.13}
+{"key": "yolo26s", "params_all_M": 9.95, "params_infer_M": 9.47}
+{"key": "yolo26s-p2", "params_all_M": 9.72, "params_infer_M": 9.43}
+{"key": "yolo26s-hsfpn", "params_all_M": 14.22, "params_infer_M": 13.73}
+{"key": "yolo26s-hsfpn-lfm", "params_all_M": 14.22, "params_infer_M": 13.73}
+{"key": "yolo26s-p2-hsfpn", "params_all_M": 14.19, "params_infer_M": 13.9}
+{"key": "rtdetrv2_r18vd", "params_all_M": 20.09, "params_infer_M": 19.62}
+{"key": "dfine_hgnetv2_s", "params_all_M": 10.22, "params_infer_M": 9.91}

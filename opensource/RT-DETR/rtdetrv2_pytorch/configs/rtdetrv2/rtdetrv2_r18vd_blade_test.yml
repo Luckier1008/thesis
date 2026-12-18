@@ -1,0 +1,53 @@
+# RT-DETRv2-S (R18vd) fine-tuned on blade_defect_det, input 1024, 200 epochs, batch 4 (12GB GPU)
+__include__: [
+  './rtdetrv2_r18vd_120e_coco.yml',
+  '../dataset/blade_detection_test.yml',
+]
+
+output_dir: ./output/blade/rtdetrv2_r18vd_test
+
+eval_spatial_size: [1024, 1024]
+
+PResNet:
+  pretrained: False   # whole model initialised from COCO checkpoint via -t
+
+epoches: 200
+checkpoint_freq: 50
+print_freq: 10
+
+lr_warmup_scheduler:
+  type: LinearWarmup
+  warmup_duration: 500
+
+train_dataloader:
+  total_batch_size: 4
+  num_workers: 8
+  dataset:
+    transforms:
+      ops:
+        - {type: RandomPhotometricDistort, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [1024, 1024], }
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+      policy:
+        name: stop_epoch
+        epoch: 190
+        ops: ['RandomPhotometricDistort', 'RandomZoomOut', 'RandomIoUCrop']
+  collate_fn:
+    type: BatchImageCollateFunction
+    scales: [800, 832, 864, 896, 928, 960, 992, 1024, 1024, 1024, 1056, 1088, 1120, 1152, 1184, 1216]
+    stop_epoch: 190
+
+val_dataloader:
+  total_batch_size: 4
+  num_workers: 8
+  dataset:
+    transforms:
+      ops:
+        - {type: Resize, size: [1024, 1024]}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}

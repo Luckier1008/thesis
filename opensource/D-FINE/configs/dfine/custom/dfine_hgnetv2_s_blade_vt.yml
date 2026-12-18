@@ -1,0 +1,7 @@
+# Round 2: same as dfine_hgnetv2_s_blade.yml, evaluated every epoch on merged val+test
+__include__: [
+  './dfine_hgnetv2_s_blade.yml',
+  '../../dataset/blade_detection_valtest.yml',
+]
+output_dir: ./output/blade_vt/dfine_hgnetv2_s
+checkpoint_freq: 10

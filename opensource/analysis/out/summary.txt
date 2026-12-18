@@ -1,0 +1,55 @@
+== Box sizes (short side, px in the 1024 network input)
+  valtest: median 18.8, <10px 16%, <16px 41%, <32px 72%
+  train: median 19.3, <10px 20%, <16px 41%, <32px 72%
+
+== IoU sensitivity: share of val+test GT boxes whose IoU with themselves drops below 0.5 when shifted by k px (1024 input) in x and y
+  shift 1px: median IoU 0.85, below 0.5: 0%
+  shift 2px: median IoU 0.73, below 0.5: 7%
+  shift 3px: median IoU 0.62, below 0.5: 29%
+  shift 4px: median IoU 0.53, below 0.5: 44%
+  shift 6px: median IoU 0.38, below 0.5: 63%
+
+== mAP vs IoU threshold (val+test, epoch-200 weights) — check: AP@0.5 equals the epoch-200 CSV value
+  model           0.1   0.2   0.3   0.4   0.5   0.6  0.75   | train AP@0.1 / @0.5
+  YOLOv8s        82.1  82.1  79.9  76.9  74.8  63.2  38.6   |  99.1 /  98.0
+  YOLO26s        80.9  80.5  80.1  76.9  72.8  67.2  41.8   |  99.4 /  99.1
+  RT-DETRv2-S    87.7  87.3  87.2  85.1  83.5  77.6  47.0   |  99.5 /  99.5
+  D-FINE-S       89.3  89.3  88.2  86.7  83.5  77.6  53.0   |  99.4 /  99.4
+
+== GT status at each model's max-F1 score threshold: hit (IoU>=0.5) / loc-error (0.1<=IoU<0.5) / miss (IoU<0.1)
+  [valtest]
+    YOLOv8s      thr 0.40: hit 69.0%  loc-error  3.5%  miss 27.4%  (of the non-hits, 11% are loc-errors)
+    YOLO26s      thr 0.30: hit 70.8%  loc-error  6.2%  miss 23.0%  (of the non-hits, 21% are loc-errors)
+    RT-DETRv2-S  thr 0.73: hit 75.2%  loc-error  2.7%  miss 22.1%  (of the non-hits, 11% are loc-errors)
+    D-FINE-S     thr 0.55: hit 77.9%  loc-error  4.4%  miss 17.7%  (of the non-hits, 20% are loc-errors)
+  [train]
+    YOLOv8s      thr 0.52: hit 97.4%  loc-error  0.7%  miss  1.9%  (of the non-hits, 27% are loc-errors)
+    YOLO26s      thr 0.50: hit 98.1%  loc-error  0.0%  miss  1.9%  (of the non-hits, 0% are loc-errors)
+    RT-DETRv2-S  thr 0.31: hit 100.0%  loc-error  0.0%  miss  0.0%  (of the non-hits, 0% are loc-errors)
+    D-FINE-S     thr 0.54: hit 99.8%  loc-error  0.0%  miss  0.2%  (of the non-hits, 0% are loc-errors)
+
+== Do the models agree with each other more than with the label? (val+test GT boxes found by >=3 models, IoU>=0.1)
+   consensus = median box of those models; 'models' = mean IoU of each model's box with the consensus
+  all: n=85  IoU(consensus, models) median 0.92  IoU(consensus, label) median 0.80  ; label IoU<0.5 while models agree (>=0.7): 2
+  GT where >=2 models have a loc-error: n=3  IoU(consensus, models) median 0.96  IoU(consensus, label) median 0.32  ; label IoU<0.5 while models agree (>=0.7): 2
+
+== Localisation residuals of matched predictions (IoU>=0.1, D-FINE-S and YOLOv8s), relative to GT size
+  D-FINE-S   valtest n=93: centre dx/w mean +0.004 (|.| med 0.032), dy/h mean -0.002 (|.| med 0.033); size ratio w 1.03, h 1.01; median IoU 0.80
+  D-FINE-S   train   n=420: centre dx/w mean -0.007 (|.| med 0.012), dy/h mean -0.004 (|.| med 0.007); size ratio w 1.00, h 1.00; median IoU 0.93
+  YOLOv8s    valtest n=82: centre dx/w mean +0.009 (|.| med 0.028), dy/h mean +0.008 (|.| med 0.030); size ratio w 1.00, h 0.98; median IoU 0.78
+  YOLOv8s    train   n=413: centre dx/w mean +0.005 (|.| med 0.013), dy/h mean +0.002 (|.| med 0.010); size ratio w 1.00, h 1.00; median IoU 0.92
+
+== IoU of matched predictions by GT size bucket (val+test | train), all 4 models pooled; share with IoU<0.5
+  short side   0- 10px: n= 62 med 0.69 <0.5   3%  |  n=327 med 0.86 <0.5   1%
+  short side  10- 16px: n= 86 med 0.76 <0.5   6%  |  n=354 med 0.90 <0.5   0%
+  short side  16- 32px: n=117 med 0.80 <0.5   9%  |  n=516 med 0.93 <0.5   0%
+  short side  32-infpx: n= 85 med 0.88 <0.5   1%  |  n=470 med 0.96 <0.5   0%
+
+== Loose boxes from rotated labels: OBB area / HBB area ('fill') vs IoU (val+test, 4 models pooled, matched)
+  fill 0.0-0.5: n=161 median IoU 0.86
+  fill 0.5-0.8: n=105 median IoU 0.74
+  fill 0.8-1.0: n=84 median IoU 0.75
+YOLOv8s      thr 0.40 | misses 31 (of which a wrong-class box is there: 1) | kept dets 88: {'match': 78, 'wrong_cls': 1, 'partial': 4, 'background': 5}
+YOLO26s      thr 0.30 | misses 26 (of which a wrong-class box is there: 3) | kept dets 100: {'match': 80, 'wrong_cls': 3, 'partial': 7, 'background': 10}
+RT-DETRv2-S  thr 0.73 | misses 25 (of which a wrong-class box is there: 2) | kept dets 91: {'match': 85, 'wrong_cls': 2, 'partial': 2, 'background': 2}
+D-FINE-S     thr 0.55 | misses 20 (of which a wrong-class box is there: 4) | kept dets 102: {'match': 88, 'wrong_cls': 5, 'partial': 5, 'background': 4}

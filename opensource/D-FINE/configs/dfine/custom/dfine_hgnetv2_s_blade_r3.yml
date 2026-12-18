@@ -1,0 +1,5 @@
+# Round 3 (2026-12-15 dataset: train/val only, val = old val+test, reviewed). Same as dfine_hgnetv2_s_blade.yml.
+__include__: [
+  './dfine_hgnetv2_s_blade.yml',
+]
+output_dir: ./output/blade_r3/dfine_hgnetv2_s

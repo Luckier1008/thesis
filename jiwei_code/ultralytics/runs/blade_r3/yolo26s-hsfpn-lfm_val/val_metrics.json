@@ -1,0 +1,21 @@
+{
+  "model": "yolo26s-hsfpn-lfm",
+  "mAP50": 0.8321413959458946,
+  "mAP50_95": 0.477831040906378,
+  "per_class_AP50": {
+    "leading_edge_erosion": 0.7462416083016854,
+    "coating_detachment": 0.9180516165761887,
+    "crack": 0.8321309629598097
+  },
+  "per_class_AP50_95": {
+    "leading_edge_erosion": 0.41054331548638884,
+    "coating_detachment": 0.4922239113065811,
+    "crack": 0.530725895926164
+  },
+  "speed_ms": {
+    "preprocess": 0.8021361329200039,
+    "inference": 14.42476684797039,
+    "loss": 0.004736203083162566,
+    "postprocess": 0.6062728002196155
+  }
+}

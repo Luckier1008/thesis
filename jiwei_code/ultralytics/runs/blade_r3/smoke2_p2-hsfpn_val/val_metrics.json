@@ -1,0 +1,21 @@
+{
+  "model": "smoke2_p2-hsfpn",
+  "mAP50": 6.665140050305715e-06,
+  "mAP50_95": 9.48631099581778e-07,
+  "per_class_AP50": {
+    "leading_edge_erosion": 7.523041273306519e-06,
+    "coating_detachment": 0.0,
+    "crack": 1.2472378877610624e-05
+  },
+  "per_class_AP50_95": {
+    "leading_edge_erosion": 9.31922070983605e-07,
+    "coating_detachment": 0.0,
+    "crack": 1.913971227761729e-06
+  },
+  "speed_ms": {
+    "preprocess": 0.8328626534048782,
+    "inference": 21.591620791860553,
+    "loss": 0.0047715680943016545,
+    "postprocess": 2.551692048808649
+  }
+}

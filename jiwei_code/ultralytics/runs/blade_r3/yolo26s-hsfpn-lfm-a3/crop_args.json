@@ -1,0 +1,17 @@
+{
+  "model": "yolo26s-hsfpn-lfm.yaml",
+  "pretrained": "yolo26s.pt",
+  "crop": "scale",
+  "p_crop": 0.5,
+  "neg": 0.0,
+  "full_last": 0,
+  "t_range": [
+    8.0,
+    32.0
+  ],
+  "epochs": 200,
+  "imgsz": 1024,
+  "batch": 8,
+  "workers": 8,
+  "name": "yolo26s-hsfpn-lfm-a3"
+}

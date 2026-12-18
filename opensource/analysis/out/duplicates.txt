@@ -1,0 +1,6 @@
+  3  train/blocky_0023.png  train/blocky_0027.png
+  3  train/blocky_0036.png  train/blocky_0248.png
+  3  train/blocky_0098.jpg  train/blocky_0251.png
+  6  val/blocky_0105.jpg  val/blocky_0249.png
+  7  train/blocky_0111.png  train/blocky_0250.png
+353 images, 5 near-duplicate pairs; 0 across splits

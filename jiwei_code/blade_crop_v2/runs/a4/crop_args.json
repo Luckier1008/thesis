@@ -1,0 +1,31 @@
+{
+  "group": "a4",
+  "mode": "feasible",
+  "target": [
+    8,
+    32
+  ],
+  "images": 459,
+  "positive": 115,
+  "negative_crops": 0,
+  "full": 344,
+  "full_last": 0,
+  "max_up": 2,
+  "max_window_ratio": 0.95,
+  "margin": 0.05,
+  "placement_tries": 10,
+  "seed_pattern": "blade-v2:{group}:{zero_based_epoch}",
+  "mosaic": 0.0,
+  "close_mosaic": 0,
+  "scale": 0.0,
+  "translate": 0.0,
+  "mixup": 0.0,
+  "cutmix": 0.0,
+  "copy_paste": 0.0,
+  "multi_scale": 0.0,
+  "degrees": 0.0,
+  "shear": 0.0,
+  "perspective": 0.0,
+  "flipud": 0.0,
+  "fliplr": 0.5
+}

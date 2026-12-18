@@ -1,0 +1,21 @@
+{
+  "model": "smoke2_yolo26s",
+  "mAP50": 0.06386160765356362,
+  "mAP50_95": 0.021229066776828582,
+  "per_class_AP50": {
+    "leading_edge_erosion": 0.016407293571138987,
+    "coating_detachment": 0.17164218114615393,
+    "crack": 0.003535348243397975
+  },
+  "per_class_AP50_95": {
+    "leading_edge_erosion": 0.0026154064404708276,
+    "coating_detachment": 0.05956300079850936,
+    "crack": 0.0015087930915055844
+  },
+  "speed_ms": {
+    "preprocess": 0.8128564029859087,
+    "inference": 9.017130443812292,
+    "loss": 0.004716543971661882,
+    "postprocess": 0.9527084900133581
+  }
+}

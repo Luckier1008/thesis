@@ -1,0 +1,3 @@
+leading_edge_erosion
+coating_detachment
+crack

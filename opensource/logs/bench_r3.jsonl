@@ -1,0 +1,27 @@
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s/weights/best.pt", "gpu_apps": ["2364862"], "params_M": 9.47, "latency_ms": 5.1, "fps": 195.9}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-hsfpn/weights/best.pt", "gpu_apps": ["2365068"], "params_M": 13.73, "latency_ms": 10.38, "fps": 96.3}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-p2/weights/best.pt", "gpu_apps": ["2365383"], "params_M": 9.43, "latency_ms": 7.2, "fps": 139.0}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-p2-hsfpn/weights/best.pt", "gpu_apps": ["2365676"], "params_M": 13.9, "latency_ms": 20.03, "fps": 49.9}
+{"weights": "/home/cw0032/thesis/opensource/RT-DETR/rtdetrv2_pytorch/output/blade_r3/rtdetrv2_r18vd/best.pth", "gpu_apps": ["2366286"], "params_M": 21.86, "latency_ms": 11.64, "fps": 85.9}
+{"weights": "/home/cw0032/thesis/opensource/D-FINE/output/blade_r3/dfine_hgnetv2_s/best_stg2.pth", "gpu_apps": ["2366673"], "params_M": 10.18, "latency_ms": 9.02, "fps": 110.9}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s/weights/best.pt", "gpu_apps": ["2366873"], "params_M": 9.47, "latency_ms": 5.33, "fps": 187.6}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-hsfpn/weights/best.pt", "gpu_apps": ["2367060"], "params_M": 13.73, "latency_ms": 10.49, "fps": 95.3}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-p2/weights/best.pt", "gpu_apps": ["2367360"], "params_M": 9.43, "latency_ms": 7.41, "fps": 135.0}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-p2-hsfpn/weights/best.pt", "gpu_apps": ["2367564"], "params_M": 13.9, "latency_ms": 19.9, "fps": 50.2}
+{"weights": "/home/cw0032/thesis/opensource/RT-DETR/rtdetrv2_pytorch/output/blade_r3/rtdetrv2_r18vd/best.pth", "gpu_apps": ["2368104"], "params_M": 21.86, "latency_ms": 11.75, "fps": 85.1}
+{"weights": "/home/cw0032/thesis/opensource/D-FINE/output/blade_r3/dfine_hgnetv2_s/best_stg2.pth", "gpu_apps": ["2368365"], "params_M": 10.18, "latency_ms": 8.8, "fps": 113.6}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s/weights/best.pt", "gpu_apps": ["2368552"], "params_M": 9.47, "latency_ms": 4.96, "fps": 201.6}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-hsfpn/weights/best.pt", "gpu_apps": ["2368756"], "params_M": 13.73, "latency_ms": 10.07, "fps": 99.3}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-p2/weights/best.pt", "gpu_apps": ["2369039"], "params_M": 9.43, "latency_ms": 6.92, "fps": 144.6}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-p2-hsfpn/weights/best.pt", "gpu_apps": ["2369239"], "params_M": 13.9, "latency_ms": 19.23, "fps": 52.0}
+{"weights": "/home/cw0032/thesis/opensource/RT-DETR/rtdetrv2_pytorch/output/blade_r3/rtdetrv2_r18vd/best.pth", "gpu_apps": ["2369811"], "params_M": 21.86, "latency_ms": 11.43, "fps": 87.5}
+{"weights": "/home/cw0032/thesis/opensource/D-FINE/output/blade_r3/dfine_hgnetv2_s/best_stg2.pth", "gpu_apps": ["2370006"], "params_M": 10.18, "latency_ms": 9.05, "fps": 110.5}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s/weights/best.pt", "gpu_apps": ["2483425", "2500119"], "params_M": 9.47, "latency_ms": 5.17, "fps": 193.5}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-hsfpn-lfm/weights/best.pt", "gpu_apps": ["2483425", "2500462"], "params_M": 13.73, "latency_ms": 11.74, "fps": 85.2}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolov8s/weights/best.pt", "gpu_apps": ["2483425", "2501375"], "params_M": 11.13, "latency_ms": 4.88, "fps": 204.9}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s/weights/best.pt", "gpu_apps": ["2483425", "2501685"], "params_M": 9.47, "latency_ms": 5.17, "fps": 193.5}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-hsfpn-lfm/weights/best.pt", "gpu_apps": ["2483425", "2502022"], "params_M": 13.73, "latency_ms": 11.77, "fps": 85.0}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolov8s/weights/best.pt", "gpu_apps": ["2483425", "2502594"], "params_M": 11.13, "latency_ms": 4.88, "fps": 204.9}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s/weights/best.pt", "gpu_apps": ["2483425", "2502887"], "params_M": 9.47, "latency_ms": 5.17, "fps": 193.5}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolo26s-hsfpn-lfm/weights/best.pt", "gpu_apps": ["2483425", "2503210"], "params_M": 13.73, "latency_ms": 11.72, "fps": 85.3}
+{"weights": "/home/cw0032/thesis/jiwei_code/ultralytics/runs/blade_r3/yolov8s/weights/best.pt", "gpu_apps": ["2483425", "2504124"], "params_M": 11.13, "latency_ms": 4.88, "fps": 205.1}

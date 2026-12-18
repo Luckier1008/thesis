@@ -1,0 +1,7 @@
+# Round 2: same as rtdetrv2_r18vd_blade.yml, evaluated every epoch on merged val+test
+__include__: [
+  './rtdetrv2_r18vd_blade.yml',
+  '../dataset/blade_detection_valtest.yml',
+]
+output_dir: ./output/blade_vt/rtdetrv2_r18vd
+checkpoint_freq: 10

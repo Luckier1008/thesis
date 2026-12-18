@@ -1,0 +1,71 @@
+{
+ "n_boxes": 711,
+ "full_short_lt8": 0.3924050632911392,
+ "full_short_lt4": 0.07876230661040788,
+ "full_short_lt8_big_images": 0.5926966292134831,
+ "full_short_median": 9.853905320187621,
+ "n_big_boxes": 356,
+ "full_short_lt8_per_class": {
+  "erosion": 0.5061728395061729,
+  "coating": 0.2534246575342466,
+  "crack": 0.4785992217898833
+ },
+ "A0 full image": {
+  "anchor_short_median": 10.174713091958957,
+  "anchor_short_lt8": 0.37875,
+  "all_short_lt8": 0.398121153223194
+ },
+ "A1 fixed 1024": {
+  "anchor_short_median": 21.443584000000012,
+  "anchor_short_lt8": 0.10425,
+  "all_short_lt8": 0.11492122335495829,
+  "full_image_fallback": 0.56125,
+  "clamped": 0.0065,
+  "labels_per_crop": 1.2478632478632479,
+  "cut_box_share": 0.012785388127853882,
+  "cut_lt10pct_share": 0.0073059360730593605,
+  "unlabelled_touching": 0,
+  "anchor_rel_pos_std": [
+   0.22519601186429256,
+   0.2325825540643615
+  ],
+  "anchor_centre_in_middle_10pct": 0.02564102564102564
+ },
+ "A2 random size": {
+  "anchor_short_median": 17.14621393301182,
+  "anchor_short_lt8": 0.13875,
+  "all_short_lt8": 0.15315480557593544,
+  "full_image_fallback": 0.009,
+  "clamped": 0.0115,
+  "labels_per_crop": 1.377648839556004,
+  "cut_box_share": 0.008972715619849844,
+  "cut_lt10pct_share": 0.0018311664530305805,
+  "unlabelled_touching": 0,
+  "anchor_rel_pos_std": [
+   0.20797371631875577,
+   0.26004251737012185
+  ],
+  "anchor_centre_in_middle_10pct": 0.02749747729566095
+ },
+ "A3 scale-aware": {
+  "anchor_short_median": 15.969109440727788,
+  "anchor_short_lt8": 0.02975,
+  "all_short_lt8": 0.07241501416430594,
+  "full_image_fallback": 0.30825,
+  "clamped": 0.24975,
+  "labels_per_crop": 1.4073003252620166,
+  "cut_box_share": 0.0035952747817154596,
+  "cut_lt10pct_share": 0.0007704160246533128,
+  "unlabelled_touching": 0,
+  "anchor_rel_pos_std": [
+   0.2190771067065211,
+   0.2699278565032174
+  ],
+  "anchor_centre_in_middle_10pct": 0.018070112034694615,
+  "t_reached_when_unclamped": 1.0
+ },
+ "negative": {
+  "found": 0.53525,
+  "fallback_to_positive": 0.46475
+ }
+}

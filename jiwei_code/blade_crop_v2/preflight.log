@@ -1,0 +1,8 @@
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 2356.2±924.4 MB/s, size: 9469.9 KB)
+[K[34m[1mtrain: [0mScanning /home/cw0032/thesis/datasets/blade_defect_det/labels/train.cache... 459 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 459/459 192.5Mit/s 0.0s
+Scale crop: mode=none p_crop=0 neg=0 max_up=2.0 t=(8.0, 32.0), 711 rotated boxes
+a1 200 plans passed, epoch 1 decoded and transformed; 209 unique sources out of 459 total crops 23000
+a2 200 plans passed, epoch 1 decoded and transformed; 445 unique sources out of 459 total crops 23000
+a3 200 plans passed, epoch 1 decoded and transformed; 414 unique sources out of 459 total crops 23000
+a4 200 plans passed, epoch 1 decoded and transformed; 405 unique sources out of 459 total crops 23000
+a5 200 plans passed, epoch 1 decoded and transformed; 306 unique sources out of 459 total crops 23000

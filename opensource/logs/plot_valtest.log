@@ -1,0 +1,5 @@
+YOLOv8s: 200 epochs, best mAP50:95 41.8 @ep148, last mAP50 75.1 mAP50:95 40.1
+YOLO26s: 200 epochs, best mAP50:95 44.1 @ep178, last mAP50 72.3 mAP50:95 42.1
+RT-DETRv2-S: 200 epochs, best mAP50:95 50.6 @ep134, last mAP50 83.5 mAP50:95 49.0
+D-FINE-S: 200 epochs, best mAP50:95 51.3 @ep196, last mAP50 83.9 mAP50:95 50.8
+/home/cw0032/thesis/code/figures/valtest

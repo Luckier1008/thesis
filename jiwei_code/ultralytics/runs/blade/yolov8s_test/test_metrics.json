@@ -1,0 +1,21 @@
+{
+  "model": "yolov8s",
+  "mAP50": 0.8573849782246937,
+  "mAP50_95": 0.49239158439412056,
+  "per_class_AP50": {
+    "leading_edge_erosion": 0.8156371459474882,
+    "coating_detachment": 0.8661969171745549,
+    "crack": 0.8903208715520382
+  },
+  "per_class_AP50_95": {
+    "leading_edge_erosion": 0.433396198118858,
+    "coating_detachment": 0.4133234140349411,
+    "crack": 0.6304551410285628
+  },
+  "speed_ms": {
+    "preprocess": 0.9263054297272382,
+    "inference": 8.09999240196443,
+    "loss": 0.005773428711108863,
+    "postprocess": 0.8475713423519794
+  }
+}

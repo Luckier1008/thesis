@@ -1,0 +1,6 @@
+# Round 2 override: val = val+test merged (70 images); COCO file_name = '<split>/x.jpg'.
+# Only the paths are overridden; everything else comes from blade_detection.yml via the model config.
+val_dataloader:
+  dataset:
+    img_folder: /home/cw0032/thesis/datasets/blade_defect_det/images
+    ann_file: /home/cw0032/thesis/code/data/blade_valtest/instances_valtest.json

@@ -1,0 +1,21 @@
+{
+  "model": "a1",
+  "mAP50": 0.7465762090328582,
+  "mAP50_95": 0.41595626045154904,
+  "speed_ms": {
+    "preprocess": 0.8811072673626155,
+    "inference": 9.388181366200323,
+    "loss": 0.004952715244144201,
+    "postprocess": 0.6801775840380374
+  },
+  "per_class_AP50": {
+    "leading_edge_erosion": 0.6582981344651635,
+    "coating_detachment": 0.8118227395767842,
+    "crack": 0.7696077530566264
+  },
+  "per_class_AP50_95": {
+    "leading_edge_erosion": 0.34812083996122534,
+    "coating_detachment": 0.40965354769082485,
+    "crack": 0.4900943937025972
+  }
+}

@@ -1,0 +1,9 @@
+# rename labels_obb -> labels to train YOLO-OBB
+path: /home/cw0032/thesis/datasets/blade_defect_det
+train: images/train
+val: images/val
+
+names:
+  0: leading_edge_erosion
+  1: coating_detachment
+  2: crack

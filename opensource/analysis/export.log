@@ -1,0 +1,9 @@
+414 detections -> /home/cw0032/thesis/code/analysis/preds/yolov8s_valtest.json
+478 detections -> /home/cw0032/thesis/code/analysis/preds/yolo26s_valtest.json
+7000 detections -> /home/cw0032/thesis/code/analysis/preds/rtdetr_valtest.json
+7000 detections -> /home/cw0032/thesis/code/analysis/preds/dfine_valtest.json
+1469 detections -> /home/cw0032/thesis/code/analysis/preds/yolov8s_train.json
+1634 detections -> /home/cw0032/thesis/code/analysis/preds/yolo26s_train.json
+28300 detections -> /home/cw0032/thesis/code/analysis/preds/rtdetr_train.json
+28300 detections -> /home/cw0032/thesis/code/analysis/preds/dfine_train.json
+EXPORT DONE

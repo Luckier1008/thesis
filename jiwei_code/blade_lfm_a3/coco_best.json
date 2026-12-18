@@ -1,0 +1,31 @@
+{
+ "yolo26s-hsfpn-lfm-a3": {
+  "mAP50": 79.5,
+  "mAP50_95": 47.5,
+  "mAP75": 51.3,
+  "AP_small": 42.9,
+  "AP_medium": 44.6,
+  "AP_large": 52.2,
+  "AP50_erosion": 71.4,
+  "AP50_coating": 86.2,
+  "AP50_crack": 80.9,
+  "AP_erosion": 38.9,
+  "AP_coating": 48.6,
+  "AP_crack": 55.0,
+  "fp": {
+   "conf": 0.25,
+   "TP": 280,
+   "FP": 89,
+   "FP_background": 52,
+   "FP_per_img": 0.536,
+   "FP_bg_per_img": 0.313,
+   "precision": 0.7588,
+   "recall": 0.7932
+  },
+  "best_epoch": 197,
+  "best_ul_map": 47.9,
+  "last50_mean": 46.95,
+  "last50_std": 0.52,
+  "train_min": 59.2
+ }
+}

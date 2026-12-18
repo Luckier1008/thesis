@@ -1,0 +1,4 @@
+{"weights": "ultralytics/runs/blade/yolov8s/weights/best.pt", "params_M": 11.14, "latency_ms": 4.84, "fps": 206.7}
+{"weights": "ultralytics/runs/blade/yolo26s/weights/best.pt", "params_M": 9.95, "latency_ms": 6.11, "fps": 163.7}
+{"weights": "/home/cw0032/thesis/code/RT-DETR/rtdetrv2_pytorch/output/blade/rtdetrv2_r18vd/best.pth", "params_M": 21.86, "latency_ms": 10.98, "fps": 91.1}
+{"weights": "/home/cw0032/thesis/code/D-FINE/output/blade/dfine_hgnetv2_s/best_stg1.pth", "params_M": 10.18, "latency_ms": 8.66, "fps": 115.4}
