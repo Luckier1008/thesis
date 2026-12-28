@@ -46,3 +46,10 @@ test_batch*.jpg
 *.keras
 *.torchscript
 /opensource/weights/
+
+# Nested checkouts: KD worktree (branch feature/blade-frequency-kd) and upstream MMDetection v3.3.0
+/thesis-kd/
+/opensource/mmdetection/
+
+# Case images rendered from the dataset
+/opensource/mmdet_blade/reports/cases/*.jpg

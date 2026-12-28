@@ -1,0 +1,22 @@
+{
+  "forward_runs_ms": [
+    40.28928891998172,
+    40.40815764000096,
+    40.45373714664796
+  ],
+  "end_to_end_runs_ms": [
+    51.60885154332694,
+    51.552088236639975,
+    51.5633830766698
+  ],
+  "ms": 40.40815764000096,
+  "e2e_ms": 51.5633830766698,
+  "fps": 24.747478192623095,
+  "GFLOPs": 401.184391168,
+  "params_M": 32.117837,
+  "all_params_M": 32.117837,
+  "weights_MiB": 123.62795734405518,
+  "weights": "/home/cw0032/thesis/opensource/mmdet_blade/runs/fcos/best_blade_ap_epoch_42.pth",
+  "torch": "2.7.1+cu128",
+  "curve": []
+}

@@ -1,0 +1,34 @@
+{
+  "rtmdet": {
+    "url": "https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_s_8xb32-300e_coco/rtmdet_s_8xb32-300e_coco_20220905_161602-387a891e.pth",
+    "sha256": "387a891e157cf0ab57d76b3ffc17bf77247089d672532427930b3140f9e789d6"
+  },
+  "yolox": {
+    "url": "https://download.openmmlab.com/mmdetection/v2.0/yolox/yolox_s_8x8_300e_coco/yolox_s_8x8_300e_coco_20211121_095711-4592a793.pth",
+    "sha256": "4592a793b95f18f62fd73fbb6cfe61dd445f71a8e072366e114e7134d4492760"
+  },
+  "retinanet": {
+    "url": "https://download.openmmlab.com/mmdetection/v2.0/retinanet/retinanet_r50_fpn_1x_coco/retinanet_r50_fpn_1x_coco_20200130-c2398f9e.pth",
+    "sha256": "c2398f9ec0843ed9a29e72d7a788741abbf2b4250e64f8f793092eaecaa0ab4f"
+  },
+  "fcos": {
+    "url": "https://download.openmmlab.com/mmdetection/v2.0/fcos/fcos_r50_caffe_fpn_gn-head_1x_coco/fcos_r50_caffe_fpn_gn-head_1x_coco-821213aa.pth",
+    "sha256": "821213aad703a60f243b8da533391459d924eddd2c1a89fa11ff23ddf308b6b0"
+  },
+  "gfl": {
+    "url": "https://download.openmmlab.com/mmdetection/v2.0/gfl/gfl_r50_fpn_1x_coco/gfl_r50_fpn_1x_coco_20200629_121244-25944287.pth",
+    "sha256": "259442872724852384cf6dc6a453a6b03325f5e0730a5b4105efb180469490c3"
+  },
+  "faster_rcnn": {
+    "url": "https://download.openmmlab.com/mmdetection/v2.0/faster_rcnn/faster_rcnn_r50_fpn_1x_coco/faster_rcnn_r50_fpn_1x_coco_20200130-047c8118.pth",
+    "sha256": "047c8118fc5ca88ba5ae1fab72f2cd6b070501fe3af2f3cba5cfa9a89b44b03e"
+  },
+  "cascade_rcnn": {
+    "url": "https://download.openmmlab.com/mmdetection/v2.0/cascade_rcnn/cascade_rcnn_r50_fpn_1x_coco/cascade_rcnn_r50_fpn_1x_coco_20200316-3dc56deb.pth",
+    "sha256": "3dc56deb7b4b775fa79eb42373eaacebe1c0e0908249d001562aae35beff284b"
+  },
+  "deformable_detr": {
+    "url": "https://download.openmmlab.com/mmdetection/v3.0/deformable_detr/deformable-detr_r50_16xb2-50e_coco/deformable-detr_r50_16xb2-50e_coco_20221029_210934-6bc7d21b.pth",
+    "sha256": "6bc7d21b4139f652065fb1df11fed6557bf8f7e77e60188cecfde2accc850381"
+  }
+}

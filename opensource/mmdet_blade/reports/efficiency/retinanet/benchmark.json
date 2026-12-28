@@ -1,0 +1,22 @@
+{
+  "forward_runs_ms": [
+    41.678955360015,
+    41.64405302333762,
+    41.63013894668742
+  ],
+  "end_to_end_runs_ms": [
+    53.887517343294654,
+    53.81748261997321,
+    53.86913396330783
+  ],
+  "ms": 41.64405302333762,
+  "e2e_ms": 53.86913396330783,
+  "fps": 24.01303253167008,
+  "GFLOPs": 418.49307136,
+  "params_M": 36.371327,
+  "all_params_M": 36.371327,
+  "weights_MiB": 139.20476818084717,
+  "weights": "/home/cw0032/thesis/opensource/mmdet_blade/runs/retinanet/best_blade_ap_epoch_9.pth",
+  "torch": "2.7.1+cu128",
+  "curve": []
+}

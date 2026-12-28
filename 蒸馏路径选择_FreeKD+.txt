@@ -1,0 +1,101 @@
+蒸馏路径选择：RT-DETR → YOLO26-HS-FPN-LFM（风机叶片微小缺陷）
+日期：2026-12-18
+状态：仅为方案，尚未执行
+
+======================================================================
+一、背景
+======================================================================
+目标：用 RT-DETR 作教师，通过知识蒸馏提升学生 yolo26-hsfpn-lfm 的指标。
+只考虑数据集特征、教师结构、学生结构，不参考以往训练实验的结果。
+
+三篇候选文献实际上只有两种方法：
+- 《Teaching with Uncertainty》（arXiv 2406.06999）和《Distilling Object Detectors via
+  Monte Carlo Dropout》（TPAMI 2026）是同一方法 UET 的预印本与期刊版。
+  做法：对教师 FPN 特征做 M 次 MC dropout，取平均得到 U_K，用残差 U_K + F^T 作为监督。
+  UET 本身不是独立的蒸馏方法，必须挂在 FGD / MGD / PKD 等特征蒸馏方法上使用。
+- FreeKD+（TPAMI 2026）：频域特征蒸馏。对特征做 Haar DWT，低频用 MSE（强约束），
+  高频用 logMSE（弱约束）；用频率提示（Frequency Prompt）在频带上挑出要模仿的像素（PoI），
+  再用学生掩码细化，并乘以位置感知通道权重 ω。
+
+======================================================================
+二、仓库中的事实
+======================================================================
+[数据集] datasets/blade_defect_det/data.yaml
+- 3 类：leading_edge_erosion / coating_detachment / crack
+- train 459 张（711 框），val 166 张（353 框）
+- 训练分辨率 imgsz=1024。按长边缩放到 1024 统计：
+  - 框尺寸 √area 中位数约 28 px
+  - COCO 小目标（<32px）占比：train 58.5%，val 55.5%
+  - 约 40% 的训练框短边 < 16 px
+  - 侵蚀、涂层脱落的中位尺寸约 20 px；裂纹中位约 45 px，细长（长宽比中位约 2.2）
+- 结论：以小目标为主；数据量小；裂纹的边缘和纹理主要落在高频。
+
+[学生] jiwei_code/ultralytics/ultralytics/cfg/models/26/yolo26-hsfpn-lfm.yaml（s 规模）
+- 主干：YOLO26（C3k2 + SPPF + C2PSA）
+- 颈部：HS-FPN，由 HFP 和 SDP 组成，定义在 nn/modules/block.py:2130 和 :2233
+  - "LFM" 即 HFP 的 learn=True：DCT 平面按 4 个倍频带划分，每个通道每个频带有一个可学习增益，
+    初值为高通 (0,0,1,1)
+  - P5 横向连接上的 HFP 不做 DCT；P3、P4 横向连接上的 HFP 启用 LFM
+- 检测头：YOLO26 Detect，接第 21/24/27 层，即 P3/P4/P5，
+  通道 128/256/512，1024 输入下分辨率为 128²/64²/32²
+- reg_max=1，带 one2many 和 one2one 双分支
+- 注意：yaml 中 end2end: True，但实际构建出的模型 end2end=False，需要核对
+
+[教师] 官方 RT-DETRv2-R18vd（不是 ultralytics 版本）
+- 代码：opensource/RT-DETR/rtdetrv2_pytorch/
+- 配置：configs/rtdetrv2/rtdetrv2_r18vd_blade.yml
+- 权重：output/blade_r3/rtdetrv2_r18vd/best.pth
+- HybridEncoder：AIFI（只作用于 S5 的 Transformer）+ CCFF（CNN 融合），
+  输出 3 层，均为 256 通道，步长 8/16/32；1024 输入下为 128²/64²/32²，
+  与学生 P3/P4/P5 的网格一一对应
+- 解码器：300 个 query，集合预测；与学生的稠密检测头形式不同，logit 蒸馏难以对齐
+
+[现有可复用代码] jiwei_code/ultralytics/ultralytics/nn/distill_model.py（DistillationModel）
+- 已有：forward hook 抓取特征、1×1 投影器、trainer 中冻结教师、EMA 和保存时剔除教师、
+  参数 distill_model / dis
+- 限制：get_distill_layers 要求教师带 Detect 头；load_checkpoint 读不了官方 RT-DETRv2 的 .pth
+- 因此需要新增一个教师适配：用 RT-DETRv2 官方代码构建模型、加载 best.pth，
+  只取 HybridEncoder 输出的 3 层特征
+
+======================================================================
+三、结论：选 FreeKD+
+======================================================================
+1. 数据集：缺陷小、裂纹细长，判别信息集中在高频，而主干和 FPN 的逐级下采样会损失高频。
+   这正是 FreeKD+ 针对的问题。论文在 VisDrone（极小目标）上的 AP_S 提升优于 FGD 和 PKD。
+2. 学生结构：HS-FPN-LFM 的颈部本身就在按 DCT 频带逐通道调节增益。FreeKD+ 按频带拆分监督，
+   相当于直接告诉 LFM 的频带增益“教师在哪些频带、哪些位置有响应”，两者机理一致。
+   UET 与频域无关，和学生的设计没有对应关系。
+3. 教师结构：RT-DETR（Transformer + CNN）和 YOLO26 是异构组合。FreeKD+ 分析发现，
+   师生在高频上的 CKA 相似度明显低于低频，所以它对高频用 logMSE 放松约束，正好缓解异构带来的高频差异。
+   论文在 De-DETR、DINO 教师上做过验证。两者检测头形式不同，FreeKD+ 是纯特征蒸馏，
+   P3/P4/P5 网格一一对应，只需一个 1×1 投影。
+4. 不选 UET 作主路径：它依赖 FGD 等基础方法；增益来自通用正则化，没有针对小目标的机制；
+   逐元素 dropout 可能稀释只占 1–2 个 P3 格子的微弱缺陷响应。
+   它的优势是能应对数据少、教师不可靠的情况，可以在后期作为可选插件叠加：
+   先对教师特征做 MC dropout，再做 DWT。
+
+======================================================================
+四、参考实现路径（FreeKD+ 落地到 ultralytics）
+======================================================================
+- 蒸馏位置：教师 HybridEncoder 输出的 P3/P4/P5（256 通道）↔ 学生 Detect 输入（第 21/24/27 层，
+  通道 128/256/512）。学生侧加 1×1 conv 投影到 256 通道，推理时丢弃。
+- DWT：使用 Haar。P3（128²）分解 3 级，P4（64²）2–3 级，P5（32²）1–2 级。
+  P3 权重最高，因为小缺陷主要落在这一层。
+- 阶段 1：冻结 RT-DETRv2，只训练频率提示（B×T×C，T=2）。
+  损失 = 教师任务损失 + Jaccard 不相似损失（论文式 7–9）；
+  教师任务损失直接使用 RT-DETRv2 官方 criterion。
+- 阶段 2：L = L_task + λ2·L_low(MSE) + λ3·L_high(logMSE)，两项都乘掩码 M⁺ 和权重 ω（式 20–23）。
+  前约 1000 iter 只用教师掩码，之后加入学生掩码细化。
+  论文中 λ2=5、λ3=10 是 mmdet 损失尺度下的取值，换到 ultralytics 需要重新标定。
+- 代码组织：参考官方实现 github.com/Gumpest/FreeKD（基于 mmdet/mmrazor）。
+  在 nn/distill_model.py 的 DistillationModel 上扩展：替换教师加载和特征抓取逻辑，
+  把置信度加权 MSE 换成 FreeKD+ 损失。沿用现有的 trainer、EMA 接线和 CropTrainer 训练脚本。
+  按 AGENTS.md，实际编码与训练在远程 /home/jovyan/jiwei 进行。
+
+======================================================================
+五、验证方式
+======================================================================
+- 对照组：同样设置下不蒸馏的学生；空间域 MSE 特征蒸馏（即现有的 DistillationModel）。
+  比较 mAP50、mAP50-95、AP_S 和各类 AP（重点看 crack）。
+- 消融：只用低频 / 只用高频 / 去掉提示 / 去掉学生掩码细化。
+- 可视化：P3 上 HH 频带的 PoI 热图；LFM 频带增益在蒸馏前后的变化。
