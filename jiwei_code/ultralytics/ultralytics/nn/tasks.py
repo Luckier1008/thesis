@@ -96,6 +96,7 @@ from ultralytics.utils.checks import REMOTE_FILE_PREFIXES, check_file, check_suf
 from ultralytics.utils.loss import (
     DepthLoss26,
     E2ELoss,
+    InstanceWeightedDetectionLoss,
     PoseLoss26,
     SegmentLoss26,
     SemanticSegmentationLoss,
@@ -652,7 +653,8 @@ class DetectionModel(BaseModel):
 
     def init_criterion(self):
         """Initialize the loss criterion for the DetectionModel."""
-        return E2ELoss(self) if getattr(self.model[-1], "one2one_cv2", None) is not None else v8DetectionLoss(self)
+        loss = InstanceWeightedDetectionLoss if getattr(self, "loss_weighting", None) else v8DetectionLoss
+        return E2ELoss(self, loss) if getattr(self.model[-1], "one2one_cv2", None) is not None else loss(self)
 
 
 class OBBModel(DetectionModel):

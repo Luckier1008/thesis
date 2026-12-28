@@ -53,3 +53,5 @@ test_batch*.jpg
 
 # Case images rendered from the dataset
 /opensource/mmdet_blade/reports/cases/*.jpg
+
+/runs/

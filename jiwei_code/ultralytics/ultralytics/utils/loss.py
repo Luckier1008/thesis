@@ -460,11 +460,14 @@ class v8DetectionLoss:
         )
 
         target_scores_sum = target_scores.sum().clamp_(min=1)  # on the device: no host sync
+        anchor_weight = self.anchor_weights(gt_labels, gt_bboxes, target_gt_idx, fg_mask, target_scores)
 
         # Cls loss with optional class weighting
         bce_loss = self.bce(pred_scores, target_scores.to(dtype))  # (bs, num_anchors, nc)
         if self.class_weights is not None:
             bce_loss *= self.class_weights
+        if anchor_weight is not None:  # positive anchors only; negatives keep weight 1
+            bce_loss = bce_loss * anchor_weight.to(bce_loss.dtype).unsqueeze(-1)
         loss[1] = bce_loss.sum() / target_scores_sum  # BCE
 
         # Bbox loss: zero on an empty foreground, and pred_distri stays in the graph either way
@@ -473,7 +476,7 @@ class v8DetectionLoss:
             pred_bboxes,
             anchor_points,
             target_bboxes / stride_tensor,
-            target_scores,
+            target_scores if anchor_weight is None else target_scores * anchor_weight.unsqueeze(-1),
             target_scores_sum,
             fg_mask,
             imgsz,
@@ -488,6 +491,10 @@ class v8DetectionLoss:
             loss,
             dict(zip(self.loss_names, loss.detach())),
         )  # loss(box, cls, dfl)
+
+    def anchor_weights(self, gt_labels, gt_bboxes, target_gt_idx, fg_mask, target_scores):
+        """Per-anchor loss weights of shape (bs, num_anchors), or None for the unweighted loss."""
+        return None
 
     def parse_output(
         self, preds: dict[str, torch.Tensor] | tuple[torch.Tensor, dict[str, torch.Tensor]]
@@ -510,6 +517,56 @@ class v8DetectionLoss:
         batch_size = preds["boxes"].shape[0]
         loss, loss_detach = self.get_assigned_targets_and_loss(preds, batch)[1:]
         return loss * batch_size, loss_detach
+
+
+class InstanceWeightedDetectionLoss(v8DetectionLoss):
+    """Detection loss with per-instance weights from class frequency and box size.
+
+    Each ground truth i gets a raw weight u_i = w_cls(c_i) * w_size(s_i), where
+    w_cls(c) = (n_max / n_c) ** cls_beta from training-set class counts and
+    w_size(s) = clamp((size_ref / s) ** size_gamma, *size_clip) with s = sqrt(w * h) in input pixels.
+    Positive anchors inherit the weight of their assigned ground truth. Weights are then rescaled so that their
+    average over positive anchors, weighted by the assignment mass sum_c target_scores, equals 1 in every batch;
+    the total loss magnitude and its ratio to other loss terms are therefore unchanged. Negative anchors keep
+    weight 1. Settings come from ``model.loss_weighting`` (a plain dict).
+    """
+
+    def __init__(self, model: torch.nn.Module, tal_topk: int = 10, tal_topk2: int | None = None):
+        """Read the weighting settings from the model and build the per-class prior."""
+        super().__init__(model, tal_topk, tal_topk2)
+        cfg = dict(model.loss_weighting)
+        beta = float(cfg.get("cls_beta", 0.0))
+        self.cls_prior = None
+        if beta:
+            counts = torch.tensor(cfg["class_counts"], dtype=torch.float32, device=self.device)
+            if counts.numel() != self.nc or (counts <= 0).any():
+                raise ValueError(f"class_counts {cfg['class_counts']} must hold {self.nc} positive counts")
+            self.cls_prior = (counts.max() / counts) ** beta
+        self.size_gamma = float(cfg.get("size_gamma", 0.0))
+        self.size_ref = float(cfg.get("size_ref", 32.0))
+        self.size_clip = tuple(float(x) for x in cfg.get("size_clip", (0.5, 2.0)))
+
+    @torch.no_grad()
+    def instance_weights(self, gt_labels: torch.Tensor, gt_bboxes: torch.Tensor) -> torch.Tensor:
+        """Raw, unnormalized weights of shape (bs, n_max_boxes) for pixel xyxy ground truths."""
+        u = torch.ones(gt_labels.shape[:2], dtype=torch.float32, device=gt_labels.device)
+        if self.cls_prior is not None:
+            u = u * self.cls_prior[gt_labels.squeeze(-1).long().clamp(0, self.nc - 1)]
+        if self.size_gamma:
+            wh = (gt_bboxes[..., 2:] - gt_bboxes[..., :2]).float().clamp_min(1e-3)
+            size = wh.prod(-1).sqrt()
+            u = u * (self.size_ref / size).pow(self.size_gamma).clamp(*self.size_clip)
+        return u
+
+    @torch.no_grad()
+    def anchor_weights(self, gt_labels, gt_bboxes, target_gt_idx, fg_mask, target_scores):
+        """Assign instance weights to positive anchors and normalize their assignment-mass average to 1."""
+        if gt_labels.shape[1] == 0:
+            return None
+        u = self.instance_weights(gt_labels, gt_bboxes).gather(1, target_gt_idx.long())  # (bs, num_anchors)
+        mass = target_scores.float().sum(-1) * fg_mask
+        scale = (mass * u).sum() / mass.sum().clamp_min(1e-9)
+        return torch.where(fg_mask, u / scale.clamp_min(1e-9), torch.ones_like(u))
 
 
 class v8SegmentationLoss(v8DetectionLoss):
