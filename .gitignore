@@ -46,3 +46,5 @@ test_batch*.jpg
 *.keras
 *.torchscript
 /opensource/weights/
+
+/runs/

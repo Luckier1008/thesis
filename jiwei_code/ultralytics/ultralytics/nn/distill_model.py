@@ -351,3 +351,83 @@ class DistillationModel(nn.Module):
         if isinstance(preds, dict) and branch in preds:
             preds = preds[branch]
         return preds
+
+
+def haar2d(x):
+    """One-level orthonormal Haar transform on even-sized feature grids, ordered LL, LH, HL, HH."""
+    if x.shape[-2] % 2 or x.shape[-1] % 2:
+        raise ValueError(f"Expected even Haar dimensions, got {x.shape[-2:]}")
+    left, right = x[..., ::2], x[..., 1::2]
+    low, high = (left + right) * 0.5, (left - right) * 0.5
+    a, b = low[..., ::2, :], low[..., 1::2, :]
+    c, d = high[..., ::2, :], high[..., 1::2, :]
+    return a + b, c + d, a - b, c - d
+
+
+def signed_log(x):
+    """Compress both signs, retaining the unit derivative at zero."""
+    return torch.where(x >= 0, x.clamp_min(0).log1p(), -(-x).clamp_min(0).log1p())
+
+
+def level_loss(student, teacher, mode, high_weight=0.5):
+    """Distill one projected feature map; reduction is over batch, channels and spatial dimensions."""
+    if student.shape != teacher.shape:
+        raise ValueError(f"Student {student.shape} and teacher {teacher.shape} do not align")
+    with torch.autocast(student.device.type, enabled=False):
+        # One group per channel is spatial normalization per image, with no learned affine parameters.
+        s, t = (F.group_norm(x.float(), x.size(1), eps=1e-5) for x in (student, teacher))
+        if mode == "spatial":
+            return F.mse_loss(s, t), {}
+        sb, tb = haar2d(s), haar2d(t)
+        terms = {}
+        if mode in ("low", "joint"):
+            terms["low"] = F.mse_loss(sb[0], tb[0])
+        if mode in ("high", "joint"):
+            terms["high"] = sum(F.mse_loss(signed_log(a), signed_log(b)) for a, b in zip(sb[1:], tb[1:])) / 3
+        if not terms:
+            raise ValueError(f"Unknown distillation mode {mode}")
+        return terms.get("low", 0) + high_weight * terms.get("high", 0), terms
+
+
+class BladeDistillationModel(DistillationModel):
+    """Distill the official RT-DETR encoder into the two finest YOLO26 HS-FPN-LFM neck outputs."""
+
+    def __init__(self, student_model, teacher_model, mode, high_weight=0.5):
+        nn.Module.__init__(self)
+        # HS-FPN-LFM student, or the original YOLO26s (same P3/P4 widths 128/256 at scale s).
+        if self.get_distill_layers(student_model)[:3] not in ([21, 24, 27], [16, 19, 22]):
+            raise ValueError("Expected the three-scale HS-FPN-LFM or original YOLO26 student")
+        self.student_model = student_model
+        self.teacher_model = teacher_model
+        self._freeze_teacher()
+        copy_attr(self, student_model)
+        self.kd_mode = mode
+        self.high_weight = high_weight
+        self.dis = student_model.args.dis
+        self.projector = nn.ModuleList([nn.Conv2d(c, 256, 1) for c in (128, 256)])
+        self.to(next(student_model.parameters()).device)
+
+    # The one-to-many training output already contains the original, non-detached neck features.
+    __getstate__ = nn.Module.__getstate__
+    __setstate__ = nn.Module.__setstate__
+
+    def _remove_feature_hooks(self):
+        """No forward hooks are installed for this wrapper."""
+
+    def loss(self, batch, preds=None):
+        if not self.training:
+            return super().loss(batch, preds)
+        x = batch["img"]
+        with torch.no_grad():
+            teacher = self.teacher_model(x)[:2]
+        preds = self.student_model(x)
+        student = preds["one2many"]["feats"][:2]
+        regular, items = self.student_model.loss(batch, preds)
+        kd = x.new_zeros((), dtype=torch.float32)
+        for i, (proj, sf, tf) in enumerate(zip(self.projector, student, teacher)):
+            value, terms = level_loss(proj(sf), tf, self.kd_mode, self.high_weight)
+            kd = kd + (2 - i) * value
+            items.update({f"p{i + 3}_{key}": v.detach() for key, v in terms.items()})
+        kd = kd * (self.dis / 3)
+        items["dis_loss"] = kd.detach().reshape(1)
+        return torch.cat((regular, kd.reshape(1) * len(x))), items

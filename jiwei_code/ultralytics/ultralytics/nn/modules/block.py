@@ -2191,7 +2191,8 @@ class HFP(nn.Module):
 
     def high_pass(self, x: torch.Tensor) -> torch.Tensor:
         """Zero the top-left alpha*H x alpha*W block of 2D DCT coefficients, as a subtraction of its projection."""
-        h, w = x.shape[-2:]
+        # Python ints: under ONNX tracing x.shape yields CPU tensors, which break GPU constant folding of the DCT matrices
+        h, w = (int(s) for s in x.shape[-2:])
         dh, dw = self.dct_rows(h, int(self.alpha * h), x.device), self.dct_rows(w, int(self.alpha * w), x.device)
         with torch.autocast(x.device.type, enabled=False):  # fp32 keeps the orthonormal projection exact under AMP
             xf = x.float()
@@ -2208,7 +2209,7 @@ class HFP(nn.Module):
         is the remainder, so y = g_top * x + D_h^T ((G - g_top) * (D_h x D_w^T)) D_w with G the gain of each
         coefficient's band.
         """
-        h, w = x.shape[-2:]
+        h, w = (int(s) for s in x.shape[-2:])  # Python ints, see high_pass
         mh, mw = [int(c * h) for c in self.cuts], [int(c * w) for c in self.cuts]
         dh, dw = self.dct_rows(h, mh[-1], x.device), self.dct_rows(w, mw[-1], x.device)
         bu = (torch.arange(mh[-1], device=x.device)[:, None] >= torch.tensor(mh, device=x.device)).sum(1)
